@@ -31,7 +31,7 @@ const UNIT_MULTIPLIER = 1;
 // Decimals a partial sell is rounded down to; a full close sends the exact quantity held.
 const QTY_DECIMALS = 2;
 // How far the fast average must sit from the slow one, as a fraction, before the bot acts.
-const SIGNAL_THRESHOLD = 0.004;
+const SIGNAL_THRESHOLD = 0.002;
 
 function requiredEnv(names) {
   for (const name of names) {
@@ -246,7 +246,7 @@ async function main() {
     .map((s) => s.trim())
     .filter(Boolean);
   const pollSec = Math.max(10, Number(process.env.POLL_INTERVAL_SEC) || 60);
-  const maxPosFrac = Math.min(0.25, Math.max(0.01, Number(process.env.MAX_POSITION_FRAC ?? '0.15')));
+  const maxPosFrac = Math.min(0.25, Math.max(0.01, Number(process.env.MAX_POSITION_FRAC ?? '0.25')));
   const priceFeedUrl = process.env.PRICE_FEED_URL?.trim() || '';
   const referencePrices = parseReferencePrices();
   const refSingle = Number(process.env.REFERENCE_PRICE ?? '');

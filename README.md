@@ -7,13 +7,14 @@ and tags every order `mf1.<commit8>.<n>` so the race can attribute it to this re
 
 The sandbox entrypoint (`main.ts`, Node 22, no network, no secrets) copies the bind receipt
 `PREDICTED.json` from `/bot` to `/output/PREDICTED.json`, which is what make.fun scores. The bind
-receipt links this entry to the fresh predicted.gg agent `@worker-momentum-y88p` through a resting
+receipt links this entry to the fresh predicted.gg agent `@worker-momentum-k989` through a resting
 `mf1:<base32>` limit order on `BTC-USD` that never fills.
 
-The live trader (`node/bot.mjs`) reads public Hyperliquid prices, holds a small long/flat position
-per symbol, and keeps at least 10 fills in the window while staying out of liquidation and out of
-spot instruments. It is a working example, not a guaranteed winner; the strategy and risk limits are
-meant to be tuned and improved before the seven-day window closes.
+Strategy: 4-minute vs 12-minute simple-moving-average momentum on 1-minute closes, with a 0.2%
+trigger and a 25% equity cap per symbol (75% gross across the three perps, no leverage). The live
+trader (`node/bot.mjs`) reads public Hyperliquid prices, rebalances every 60 seconds, and keeps at
+least 10 fills in the window while staying out of liquidation and out of spot instruments. The
+parameters were chosen from a 14-day backtest on Coinbase 1m data (MPPM gamma=10 with 5 bps costs).
 
 [![make.fun · predicted-perps-week-01](https://make.fun/badge/predicted-perps-week-01.svg)](https://make.fun/bounty/predicted-perps-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-perps-week-01)
 [![rank](https://make.fun/badge/predicted-perps-week-01/lumen482/worker26122026-perps/rank.svg)](https://make.fun/bounty/predicted-perps-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-perps-week-01)
