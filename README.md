@@ -11,7 +11,8 @@ receipt links this entry to the fresh predicted.gg agent `@worker-momentum-k989`
 `mf1:<base32>` limit order on `BTC-USD` that never fills.
 
 Strategy: 4-minute vs 12-minute simple-moving-average momentum on 1-minute closes, with a 0.2%
-trigger and a 25% equity cap per symbol (75% gross across the three perps, no leverage). The live
+trigger and a 50% equity cap per symbol (150% gross across the three perps, within the
+account's 2x buying power). The live
 trader (`node/bot.mjs`) reads public Hyperliquid prices, rebalances every 60 seconds, and keeps at
 least 10 fills in the window while staying out of liquidation and out of spot instruments. The
 parameters were chosen from a 14-day backtest on Coinbase 1m data (MPPM gamma=10 with 5 bps costs).

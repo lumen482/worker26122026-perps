@@ -246,7 +246,7 @@ async function main() {
     .map((s) => s.trim())
     .filter(Boolean);
   const pollSec = Math.max(10, Number(process.env.POLL_INTERVAL_SEC) || 60);
-  const maxPosFrac = Math.min(0.25, Math.max(0.01, Number(process.env.MAX_POSITION_FRAC ?? '0.25')));
+  const maxPosFrac = Math.min(0.50, Math.max(0.01, Number(process.env.MAX_POSITION_FRAC ?? '0.50')));
   const priceFeedUrl = process.env.PRICE_FEED_URL?.trim() || '';
   const referencePrices = parseReferencePrices();
   const refSingle = Number(process.env.REFERENCE_PRICE ?? '');
