@@ -2,6 +2,7 @@
 // Copies PREDICTED.json from the repository root (/bot) to /output/PREDICTED.json.
 // The live trader runs outside this sandbox on the entrant's machine (node/bot.mjs) against
 // https://api.predicted.gg with the agent's own API key; this sandbox has no network and no secrets.
+// Revision: fail loudly when the bind receipt is missing instead of emitting an empty /output.
 
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
